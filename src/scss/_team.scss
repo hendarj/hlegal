@@ -1,0 +1,99 @@
+@use 'vars' as v;
+
+.team {
+  padding: 60px 0;
+  line-height: 1.2;
+
+  &__container {
+    .swiper-pagination {
+      --swiper-pagination-color: var(--brand-regular-color);
+      --swiper-pagination-bullet-inactive-color: var(--swiper-pagination-color);
+      --swiper-pagination-bullet-size: 16px;
+
+      position: static;
+      margin-top: 30px;
+    }
+  }
+
+  &__wrapper {
+    align-items: center;
+  }
+
+  &__slide {
+    border-radius: v.$rounded-md;
+    overflow: hidden;
+
+    @media (min-width: v.$breakpoint-lg) {
+      display: flex;
+    }
+  }
+
+  &__image {
+    height: 500px;
+
+    @media (min-width: v.$breakpoint-lg) {
+      flex: 0 0 400px;
+      height: auto;
+      position: relative;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+
+      @media (min-width: v.$breakpoint-lg) {
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+    }
+  }
+
+  &__inner {
+    padding: 30px;
+    background: var(--grey-bg-color); 
+  }
+
+  &__inner-bread {
+    color: var(--brand-regular-color);
+    font-weight: 700;
+    display: inline-block;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-size: 14px;
+
+    color: var(--brand-regular-color);
+    transition: color 0.3s ease;
+
+    svg {
+      stroke: currentColor;
+      transition: stroke 0.3s ease;
+    }
+
+  &:hover {
+    color: var(--accent-color);
+  }
+}
+
+  &__inner-title {
+    @include v.subtitle;
+    @include v.text-gradient(var(--red-text-gradient));
+
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+  }
+
+  &__inner-name {
+    margin-top: 30px;
+    color: var(--grey-text-color);
+    font-weight: 700;
+    font-size: 16px;
+
+    p + p {
+      font-weight: 400;
+      font-size: 14px;
+      margin-top: 6px;
+    }
+  }
+}

@@ -1,0 +1,346 @@
+@use 'vars' as v;
+
+// HEADER
+.header {
+  @media (min-width: v.$breakpoint-md) {
+    padding-top: 50px;
+  }
+
+  &__container {
+    @media (min-width: v.$breakpoint-md) {
+      display: flex;
+      flex-flow: column;
+      gap: 30px;
+    }
+
+    @media (min-width: v.$breakpoint-lg) {
+      position: relative;
+      gap: 16px;
+    }
+  }
+
+  &__inner {
+    @include v.flex;
+
+    margin: 0 -30px;
+    padding: 10px 15px;
+    background: rgba(245, 245, 250, 0.2);
+
+    @media (min-width: v.$breakpoint-md) {
+      margin: 0;
+      padding: 0;
+      background: none;
+      justify-content: flex-start;
+      gap: 6px;
+    }
+
+    @media (min-width: v.$breakpoint-lg) {
+      justify-content: flex-end;
+    }
+  }
+
+  &__lang {
+    display: flex;
+  }
+
+  &__lang-item {
+    cursor: pointer;
+    padding: 5px 7px;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 1px;
+    border-radius: v.$rounded-sm;
+    color: var(--white-color);
+
+    &.active {
+      background: var(--accent-color);
+    }
+  }
+
+  &__address {
+    display: none;
+
+    @media (min-width: v.$breakpoint-md) {
+      display: block;
+      color: var(--grey-text-color);
+    }
+  }
+
+  &__phone {
+    @include v.link(var(--white-color));
+
+    font-weight: 700;
+  }
+
+  &__social {
+    display: none;
+
+    @media (min-width: v.$breakpoint-md) {
+      @include v.link(var(--white-color));
+
+      display: block;
+    }
+
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  &__box {
+    @include v.flex;
+    gap: 4px;
+
+    margin: 0 -15px;
+    padding: 15px 0 10px;
+    
+    &-logo {
+      display: block;
+      img {
+        display: block;
+      }
+    }
+
+    .header__slash {
+      display: block;
+      width: auto;
+      height: 26px;
+      color: #F0145A;
+
+      @media (min-width: v.$breakpoint-md) {
+        width: 21px;
+        height: 47px;
+      }
+    }
+
+    .header__services {
+      font-size: 20px;
+      color: #FFFFFF;
+
+      @media (min-width: v.$breakpoint-md) {
+        font-size: 36px;
+      }
+    }
+
+    @media (min-width: v.$breakpoint-md) {
+      margin: 0;
+      padding: 0;
+      
+      .header__slash {
+        height: 47px;
+      }
+      
+      .header__services {
+        font-size: 36px;
+      }
+    }
+
+    @media (min-width: v.$breakpoint-lg) {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      left: 30px;
+    }
+  }
+
+  &__box-logo {
+    img {
+      @media (min-width: v.$breakpoint-md) {
+        width: 130px;
+        height: 60px;
+      }
+    }
+  }
+
+  &__box-burger {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+
+    @media (min-width: v.$breakpoint-md) {
+      display: none;
+    }
+
+    &::before,
+    &::after,
+    span {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 6px;
+      right: 6px;
+      height: 2px;
+      background: var(--white-color);
+    }
+
+    &::after {
+      top: auto;
+      bottom: 8px;
+    }
+
+    span {
+      top: 50%;
+      transform: translateY(-50%);
+    }
+  }
+
+  &__nav {
+    position: fixed;
+    z-index: 10;
+    bottom: 0;
+    left: 8px;
+    right: 8px;
+    background: #ffffff;
+    padding: 12px;
+    border-top-left-radius: v.$rounded-md;
+    border-top-right-radius: v.$rounded-md;
+    transform: translateY(110%);
+
+    &.active {
+      transform: translateY(0);
+    }
+
+    &.is-ready {
+      transition: transform 0.3s ease;
+    }
+
+    @media (min-width: v.$breakpoint-md) {
+      position: static;
+      background: transparent;
+      padding: 0;
+      border: 0;
+      transform: translateY(0);
+    }
+  }
+
+  &__nav-close {
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    display: block;
+    margin: 0 0 20px auto;
+
+    & use {
+      stroke: #000;
+      width: 100%;
+      height: 100%;
+    }
+
+    @media (min-width: v.$breakpoint-md) {
+      display: none;
+    }
+  }
+
+  &__nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    @media (min-width: v.$breakpoint-md) {
+      flex-direction: row;
+    }
+
+    @media (min-width: v.$breakpoint-lg) {
+      justify-content: flex-end;
+    }
+  }
+
+  &__nav-link {
+    display: block;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--grey-bg-color);
+    color: var(--brand-regular-color);
+    text-decoration: none;
+    transition: all 0.3s ease;
+
+    &.current {
+      color: var(--accent-color);
+    }
+
+    &:hover {
+      background: var(--grey-separator-color);
+      color: var(--brand-regular-color);
+    }
+
+    @media (min-width: v.$breakpoint-md) {
+      @include v.link(var(--white-color));
+
+      text-transform: lowercase;
+      font-weight: 700;
+      padding-bottom: 5px;
+      border-bottom: 2px solid transparent;
+
+      &.current {
+      color: #F0145A;
+      border-color: var(--accent-color);
+      border-radius: 0;
+      }
+
+   
+      padding: 0;
+      font-size: 16px;
+      background: none;
+      
+      @include v.hover {
+      background: none;
+      border-color: var(--accent-color);
+      border-radius: 0;
+    }
+
+    &:hover {
+      background: none;
+      color: var(--brand-regular-color);
+    }
+  }
+  }
+}
+
+// ---------------------------
+// SERVICES PAGE
+// -
+.services-page  {
+  .head {
+    min-height: auto;
+    background: none;
+
+    &__title {
+      display: none;
+    }
+
+    &__link {
+      display: none;
+    }
+  }
+
+  .header__services {
+    margin-right: auto;
+  }
+}
+
+// ---------------------------
+// service-it-page
+// -
+.service-it-page {
+  .head {
+    min-height: auto;
+    background: none;
+
+    &__title {
+      display: none;
+    }
+
+    &__link {
+      display: none;
+    }
+
+    .header__services {
+    margin-right: auto;
+  }
+  }
+}
